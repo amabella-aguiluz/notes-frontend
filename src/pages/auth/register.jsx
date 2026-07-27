@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import RegisterInput from "./components/register_input";
 import AuthPage from "./components/auth_page";
 import { useRegister } from "../../hooks/auth/useRegister";
+import { useNavigate } from "react-router-dom";
 
 export const RegisterPage = () => {
   const { handleRegister, error, loading } = useRegister();;
@@ -9,13 +10,16 @@ export const RegisterPage = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [passwordConfirm, setPasswordConfirm] = useState("");
+  const navigate = useNavigate();
 
   const onSubmit = async (e) => {
     e.preventDefault();
     try {
-      await handleRegister(email, password, passwordConfirm);
+      const data = await handleRegister(email, password, passwordConfirm);
+
+      navigate("/notes", { replace: true });
     } catch (err) {
-      setError(err.message);
+      console.error("Registration failed:", err);
     }
   };
 

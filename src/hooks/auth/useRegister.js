@@ -12,11 +12,12 @@ export const useRegister = () => {
     setError(null);
     try {
       await register(email, password, passwordConfirm);
-      // token is stored in localStorage by register function
+      const loginData = await login(email, password);
 
-      await login(email, password);
+      return loginData;
     } catch (err) {
-      setError(err.response?.data?.error);
+      setError(err.response?.data?.error || err.message || "Registration failed");
+      throw err;
     } finally {
       setLoading(false);
     }
